@@ -1,76 +1,108 @@
 # Prescription Pad Pro
 
-A modern web application for generating professional medical prescriptions as PDF documents.
+A web-based prescription generator for doctors and clinics. Quickly create patient prescriptions with medicine details and download them as PDF files.
 
-## Getting Started
+## What is This?
 
-### Prerequisites
-- Node.js (v16 or higher)
-- npm or yarn
+Prescription Pad Pro helps healthcare professionals:
+- Record patient information in one place
+- Select medicines from a preloaded database
+- Specify dosage and instructions
+- Generate professional PDF prescriptions instantly
+- No paperwork, no printing required
 
-### Installation
+## Who Should Use This?
 
-```sh
-# Clone the repository
-git clone <YOUR_GIT_URL>
+- Private doctors and clinics
+- Hospital pharmacies
+- Telemedicine practitioners
+- Healthcare professionals who want faster prescription management
 
-# Navigate to the project directory
+## Installation and Setup
+
+### Requirements
+
+You need Node.js and npm installed on your computer. Download them from nodejs.org.
+
+### Steps to Run Locally
+
+1. Download or clone this project:
+```
+git clone <project-url>
 cd prescription-pad-pro
+```
 
-# Install dependencies
+2. Install required packages:
+```
 npm install
+```
 
-# Start the development server
+3. Start the application:
+```
 npm run dev
 ```
 
-The app will be available at `http://localhost:5173`
+4. Open your browser and go to: http://localhost:5173
 
-## Available Scripts
+### Steps to Build for Production
 
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build
-- `npm run lint` - Run ESLint
-- `npm test` - Run unit tests
-- `npm run test:watch` - Run tests in watch mode
+When you're ready to deploy:
 
-## Technologies Used
+```
+npm run build
+```
 
-- **Vite** - Fast build tool and dev server
-- **React** - UI framework
-- **TypeScript** - Type safety
-- **Tailwind CSS** - Styling
-- **React Hook Form** - Form management
-- **@react-pdf/renderer** - PDF generation
-- **React Router** - Routing
-- **Lucide React** - Icons
+This creates an optimized version in a "dist" folder that you can upload to a web server.
+
+## How to Use
+
+1. Enter patient information (name, age, gender, date, blood pressure, weight, complaint)
+2. Click "Add Medicine" to add prescribed medicines
+3. Search for medicines from the database or type custom names
+4. Select frequency (1-0-1, 0-1-0, etc.)
+5. Choose when to take medicine: Before meals or After meals
+6. Specify duration (5 days, 10 days, etc.)
+7. Click "Download PDF" to get your prescription
+8. Print or send the PDF to the patient
+
+## Available Commands
+
+- `npm run dev` - Start the app for development
+- `npm run build` - Create a production version
+- `npm run preview` - Preview the built version
+- `npm run lint` - Check for code errors
 
 ## Features
 
-- Fill in patient details (name, age, gender, vitals)
-- Add and manage prescribed medicines with dosage information
-- Generate and download prescriptions as professional PDF documents
-- Clean, intuitive UI with Tailwind CSS
+- Search for medicines with brand and generic names
+- Save multiple prescriptions in one session
+- Download as professional PDF
+- Works entirely in your browser (no data sent anywhere)
+- No login required
+- Free to use
 
-## Project Structure
+## Limitations
+
+- Data is not saved when you close the browser
+- Works best on desktop and tablet
+- Requires modern web browser
+
+## Folder Structure
 
 ```
 src/
-├── components/        # React components
-│   ├── ui/           # shadcn-ui components
-│   ├── PatientVitalsForm.tsx
-│   ├── MedicinePrescription.tsx
-│   └── PrescriptionDocument.tsx
-├── pages/            # Page components
-│   ├── Index.tsx
-│   └── NotFound.tsx
-├── types/            # TypeScript types
-├── data/             # Static data
-├── test/             # Tests
-└── App.tsx           # Main app component
+├── components/
+│   ├── PatientVitalsForm.tsx      - Patient information form
+│   ├── MedicinePrescription.tsx   - Medicine selection and input
+│   └── PrescriptionDocument.tsx   - PDF generation
+├── pages/
+│   ├── Index.tsx                  - Main page
+│   └── NotFound.tsx               - 404 page
+├── types/
+│   └── prescription.ts            - Data definitions
+├── data/
+│   └── medicines.ts               - Preloaded medicine database
+└── App.tsx                        - Main application
 ```
 
-## License
 
-MIT

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Plus, Trash2, Pill } from "lucide-react";
-import { PrescriptionMedicine, Medicine } from "@/data/medicines"; // Removed dummyMedicines
-import { db } from "@/db"; // <-- Import your Dexie database here
+import { PrescriptionMedicine, Medicine } from "@/data/medicines"; 
+import { db } from "@/db"; 
 
 interface MedicinePrescriptionProps {
   medicines: PrescriptionMedicine[];
@@ -141,7 +141,7 @@ const MedicineRow = ({ med, index, onUpdate, onRemove, onSelect }: MedicineRowPr
       isCurrentSearch = false;
     };
   }, [query]);
-  
+
   return (
     <div className="rounded-lg border bg-secondary/30 p-4 space-y-3">
       <div className="flex items-center justify-between">
